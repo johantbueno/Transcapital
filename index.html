@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transcapital Grupo - Inversiones y Préstamos</title>
+    <meta name="description" content="Transcapital Grupo - Servicios financieros, préstamos con vehículo, gestión de activos e inversiones. Aprobación inmediata y tasas competitivas.">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Librerías -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #1a365d;
+            --secondary: #2d5a87;
+            --accent: #d4af37;
+            --light: #f7fafc;
+            --dark: #2d3748;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+        }
+        
+        .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        
+        .hero-bg {
+            background: linear-gradient(135deg, rgba(26, 54, 93, 0.9) 0%, rgba(45, 90, 135, 0.8) 100%), url('resources/hero-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #d4af37 0%, #f6e05e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .pulse-glow {
+            animation: pulse-glow 2s infinite;
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(212, 175, 55, 0.3); }
+            50% { box-shadow: 0 0 30px rgba(212, 175, 55, 0.6); }
+        }
+        
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        #particles-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .whatsapp-widget {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        .whatsapp-widget:hover {
+            transform: scale(1.1);
+        }
+        
+        .chat-widget {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        .chat-widget:hover {
+            transform: scale(1.1);
+        }
+        
+        .chat-window {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 350px;
+            height: 500px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            z-index: 999;
+            display: none;
+            overflow: hidden;
+        }
+        
+        .chat-header {
+            background: linear-gradient(135deg, #1a365d 0%, #2d5a87 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 20px 20px 0 0;
+        }
+        
+        .chat-body {
+            height: 350px;
+            overflow-y: auto;
+            padding: 20px;
+        }
+        
+        .chat-footer {
+            padding: 15px;
+            border-top: 1px solid #e2e8f0;
+        }
+        
+        .message {
+            margin-bottom: 15px;
+            padding: 10px 15px;
+            border-radius: 18px;
+            max-width: 80%;
+        }
+        
+        .message.user {
+            background: #1a365d;
+            color: white;
+            margin-left: auto;
+            border-radius: 18px 18px 4px 18px;
+        }
+        
+        .message.bot {
+            background: #f7fafc;
+            color: #2d3748;
+            margin-right: auto;
+            border-radius: 18px 18px 18px 4px;
+        }
+        
+        .typing {
+            display: none;
+            font-style: italic;
+            color: #718096;
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: #d4af37;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #d4af37;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .calculator-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        
+        .testimonial-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .star-rating {
+            color: #d4af37;
+        }
+        
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #1a365d 0%, #2d5a87 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+        
+        .stats-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #1a365d;
+        }
+        
+        .footer {
+            background: linear-gradient(135deg, #1a365d 0%, #2d5a87 100%);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navegación -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <img src="resources/logo.png" alt="Transcapital Grupo" class="h-10 w-auto">
+                    <span class="ml-3 text-xl font-display font-semibold text-gray-900">Transcapital Grupo</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#inicio" class="nav-link text-gray-700 hover:text-yellow-600 font-medium">Inicio</a>
+                    <a href="#servicios" class="nav-link text-gray-700 hover:text-yellow-600 font-medium">Servicios</a>
+                    <a href="#testimonios" class="nav-link text-gray-700 hover:text-yellow-600 font-medium">Testimonios</a>
+                    <a href="historias.html" class="nav-link text-gray-700 hover:text-yellow-600 font-medium">Historias</a>
+                    <a href="contacto.html" class="nav-link text-gray-700 hover:text-yellow-600 font-medium">Contacto</a>
+                </div>
+                <div class="md:hidden">
+                    <button class="text-gray-700 hover:text-yellow-600">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero-bg min-h-screen flex items-center relative overflow-hidden">
+        <canvas id="particles-canvas"></canvas>
+        <div class="hero-content max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="text-white">
+                    <h1 class="text-5xl lg:text-6xl font-display font-bold mb-6">
+                        <span class="gradient-text">Transcapital</span><br>
+                        Tu Futuro Financiero
+                    </h1>
+                    <p class="text-xl mb-8 text-gray-200 leading-relaxed">
+                        Servicios financieros integrales con aprobación inmediata. 
+                        Préstamos con vehículo, gestión de activos e inversiones. 
+                        Más de 10 años de experiencia respaldando tus sueños.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 mb-12">
+                        <a href="#calculadora" class="bg-yellow-500 hover:bg-yellow-600 text-gray-900 font-semibold px-8 py-4 rounded-full transition-all duration-300 transform hover:scale-105 text-center">
+                            Calcular Préstamo
+                        </a>
+                        <a href="https://api.whatsapp.com/send?phone=18097693061" target="_blank" class="border-2 border-white text-white hover:bg-white hover:text-gray-900 font-semibold px-8 py-4 rounded-full transition-all duration-300 transform hover:scale-105 text-center">
+                            WhatsApp
+                        </a>
+                    </div>
+                    <div class="grid grid-cols-3 gap-8 text-center">
+                        <div>
+                            <div class="text-3xl font-bold text-yellow-400 stats-number" data-target="2500">0</div>
+                            <div class="text-sm text-gray-300">Clientes Felices</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold text-yellow-400 stats-number" data-target="15">0</div>
+                            <div class="text-sm text-gray-300">Años de Experiencia</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold text-yellow-400 stats-number" data-target="98">0</div>
+                            <div class="text-sm text-gray-300">% Satisfacción</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Calculadora de Préstamos -->
+                <div id="calculadora" class="calculator-card rounded-3xl p-8 shadow-2xl">
+                    <h3 class="text-2xl font-display font-bold text-gray-900 mb-6 text-center">Calculadora de Préstamos</h3>
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Monto del Préstamo (RD$)</label>
+                            <input type="number" id="loanAmount" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-yellow-500 focus:border-transparent" placeholder="500,000" value="500000">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Tasa de Interés Anual (%)</label>
+                            <input type="number" id="interestRate" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-yellow-500 focus:border-transparent" placeholder="12" value="12" step="0.1">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Plazo (meses)</label>
+                            <select id="loanTerm" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-yellow-500 focus:border-transparent">
+                                <option value="12">12 meses</option>
+                                <option value="24" selected>24 meses</option>
+                                <option value="36">36 meses</option>
+                                <option value="48">48 meses</option>
+                                <option value="60">60 meses</option>
+                            </select>
+                        </div>
+                        <button onclick="calculateLoan()" class="w-full bg-gradient-to-r from-blue-900 to-blue-700 text-white font-semibold py-4 rounded-xl hover:from-blue-800 hover:to-blue-600 transition-all duration-300 transform hover:scale-105">
+                            Calcular
+                        </button>
+                    </div>
+                    
+                    <div id="results" class="mt-8 p-6 bg-gray-50 rounded-xl" style="display: none;">
+                        <h4 class="text-lg font-semibold text-gray-900 mb-4">Resultados</h4>
+                        <div class="space-y-3">
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Cuota Mensual:</span>
+                                <span id="monthlyPayment" class="font-bold text-blue-900 font-mono">RD$0</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Total a Pagar:</span>
+                                <span id="totalPayment" class="font-bold text-blue-900 font-mono">RD$0</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Total de Intereses:</span>
+                                <span id="totalInterest" class="font-bold text-yellow-600 font-mono">RD$0</span>
+                            </div>
+                        </div>
+                        <div id="chartContainer" class="mt-6" style="height: 200px;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Servicios -->
+    <section id="servicios" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl lg:text-5xl font-display font-bold text-gray-900 mb-6">
+                    Nuestros Servicios
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Ofrecemos soluciones financieras integrales adaptadas a tus necesidades. 
+                    Desde préstamos hasta gestión de inversiones, estamos aquí para crecer contigo.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="card-hover bg-white rounded-3xl p-8 shadow-lg border border-gray-100 reveal">
+                    <div class="service-icon">
+                        🚗
+                    </div>
+                    <h3 class="text-2xl font-display font-bold text-gray-900 mb-4">Préstamos Vehiculares</h3>
+                    <p class="text-gray-600 mb-6">Financiamiento con tu vehículo como garantía, aprobación inmediata y las mejores tasas del mercado.</p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-center text-gray-700">
+                            <span class="text-yellow-500 mr-2">✓</span>
+                            Aprobación en 24 horas
+                        </li>
+                        <li class="flex items-center text-gray-700">
+                            <span class="text-yellow-500 mr-2">✓</span>
+                            Tasas competitivas
+                        </li>
+                        <li class="flex items-center text-gray-700">
+                            <span class="text-yellow-500 mr-2">✓</span>
+                            Plazos flexibles
+                        </li>
+                    </ul>
+                    <button onclick="openWhatsApp('préstamo vehicular')" class="w-full bg-yellow-500 hover:bg-yellow-600 text-gray-900 font-semibold py-3 rounded-xl transition-all duration-300">
+                        Solicitar Ahora
+                    </button>
+                </div>
+                
+                <div class="card-hover bg-white rounded-3xl p-8 shadow-lg border border-gray-100 reveal">
+                    <div class="service-icon">
+                        📈
+                    </div>
+                    <h3 class="text-2xl font-display font-bold text-gray-900 mb-4">Gestión de Activos</h3>
+                    <p class="text-gray-600 mb-6">Administración profesional de tu portafolio con análisis de riesgo y seguimiento personalizado.</p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-center text-gray-700">
+                            <span class="text-yellow-500 mr-2">✓</span>
+                            Análisis de riesgo integral
+                        </li>
+                        <li class="flex items-center text-gray-700">
+                            <span class="text-yellow-500 mr-2">✓</span>
+                            Diversificación inteligente
+                        </li>
+                        <li class="flex items-center text-gray-700">
+                            <span class="text-yellow-500 mr-2">✓</span>
+                            Reportes mensuales
+                        </li>
+                    </ul>
+                    <button onclick="openWhatsApp('gestión de activos')" class="w-full bg-yellow-500 hover:bg-yellow-600 text-gray-900 font-semibold py-3 rounded-xl transition-all duration-300">
+                        Conocer Más
+                    </button>
+                </div>
+                
+                <div class="card-hover bg-white rounded-3xl p-8 shadow-lg border border-gray-100 reveal">
+                    <div class="service-icon">
+                        💰
+                    </div>
+                    <h3 class="text-2xl font-display font-bold text-gray-900 mb-4">Inversiones</h3>
+                    <p class="text-gray-600 mb-6">Oportunidades de inversión con asesoría experta y seguimiento constante de tu portafolio.</p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-center text-gray-700">
+                            <span class="text-yellow-500 mr-2">✓</span>
+                            Asesoría personalizada
+                        </li>
+                        <li class="flex items-center text-gray-700">
+                            <span class="text-yellow-500 mr-2">✓</span>
+                            Múltiples opciones
+                        </li>
+                        <li class="flex items-center text-gray-700">
+                            <span class="text-yellow-500 mr-2">✓</span>
+                            Monitoreo constante
+                        </li>
+                    </ul>
+                    <button onclick="openWhatsApp('inversiones')" class="w-full bg-yellow-500 hover:bg-yellow-600 text-gray-900 font-semibold py-3 rounded-xl transition-all duration-300">
+                        Invertir Ahora
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonios -->
+    <section id="testimonios" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl lg:text-5xl font-display font-bold text-gray-900 mb-6">
+                    Lo que Dicen Nuestros Clientes
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    La satisfacción de nuestros clientes es nuestra mejor carta de presentación.
+                </p>
+            </div>
+            
+            <div class="splide" id="testimonials-slider">
+                <div class="splide__track">
+                    <ul class="splide__list" id="testimonialsList">
+                        <!-- Los testimonios se cargarán dinámicamente -->
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-gradient-to-r from-blue-900 to-blue-700 text-white">
+        <div class="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-display font-bold mb-6">
+                ¿Listo para Comenzar?
+            </h2>
+            <p class="text-xl mb-8 text-blue-100">
+                Contáctanos hoy mismo y descubre cómo podemos ayudarte a alcanzar tus metas financieras.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="tel:8093849798" class="bg-yellow-500 hover:bg-yellow-600 text-gray-900 font-semibold px-8 py-4 rounded-full transition-all duration-300 transform hover:scale-105">
+                    Llamar Ahora: 809-384-9798
+                </a>
+                <a href="https://api.whatsapp.com/send?phone=18097693061" target="_blank" class="border-2 border-white text-white hover:bg-white hover:text-blue-900 font-semibold px-8 py-4 rounded-full transition-all duration-300 transform hover:scale-105">
+                    WhatsApp: +1 (809) 769-3061
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="col-span-2">
+                    <div class="flex items-center mb-6">
+                        <img src="resources/logo.png" alt="Transcapital Grupo" class="h-10 w-auto">
+                        <span class="ml-3 text-xl font-display font-semibold">Transcapital Grupo</span>
+                    </div>
+                    <p class="text-blue-100 mb-6">
+                        Líderes en servicios financieros con más de 15 años de experiencia. 
+                        Comprometidos con tu crecimiento económico y bienestar financiero.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="https://web.facebook.com/transcapitalrd/reels/?locale=es_LA" target="_blank" class="text-blue-200 hover:text-yellow-400 transition-colors">
+                            <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                            </svg>
+                        </a>
+                        <a href="https://www.instagram.com/transcapitalrd/?hl=es" target="_blank" class="text-blue-200 hover:text-yellow-400 transition-colors">
+                            <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 6.62 5.367 11.987 11.988 11.987c6.62 0 11.987-5.367 11.987-11.987C24.014 5.367 18.637.001 12.017.001zM8.449 16.988c-1.297 0-2.448-.49-3.323-1.297C4.198 14.895 3.708 13.744 3.708 12.447s.49-2.448 1.418-3.323c.875-.875 2.026-1.297 3.323-1.297s2.448.422 3.323 1.297c.928.875 1.418 2.026 1.418 3.323s-.49 2.448-1.418 3.244c-.875.807-2.026 1.297-3.323 1.297zm7.83-1.297c-.875.807-2.026 1.297-3.323 1.297s-2.448-.49-3.323-1.297c-.928-.875-1.418-2.026-1.418-3.323s.49-2.448 1.418-3.323c.875-.875 2.026-1.297 3.323-1.297s2.448.422 3.323 1.297c.928.875 1.418 2.026 1.418 3.323s-.49 2.448-1.418 3.244z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-6">Servicios</h3>
+                    <ul class="space-y-3 text-blue-100">
+                        <li><a href="#servicios" class="hover:text-yellow-400 transition-colors">Préstamos Vehiculares</a></li>
+                        <li><a href="#servicios" class="hover:text-yellow-400 transition-colors">Gestión de Activos</a></li>
+                        <li><a href="#servicios" class="hover:text-yellow-400 transition-colors">Inversiones</a></li>
+                        <li><a href="#servicios" class="hover:text-yellow-400 transition-colors">Préstamos Personales</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-6">Contacto</h3>
+                    <ul class="space-y-3 text-blue-100">
+                        <li class="flex items-center">
+                            <span class="mr-2">📍</span>
+                            <div>
+                                <div>Plaza Michelle I</div>
+                                <div>Calle masonería No. 05</div>
+                                <div>Ensanche Ozama, SD</div>
+                            </div>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="mr-2">📞</span>
+                            <div>
+                                <div>809-384-9798</div>
+                                <div>809-476-7589</div>
+                            </div>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="mr-2">✉️</span>
+                            <div>info@transcapitalgrupo.com</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-blue-800 mt-12 pt-8 text-center text-blue-200">
+                <p>&copy; 2024 Transcapital Grupo. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Widget -->
+    <div class="whatsapp-widget">
+        <a href="https://api.whatsapp.com/send?phone=18097693061" target="_blank" class="bg-green-500 hover:bg-green-600 text-white p-4 rounded-full shadow-lg pulse-glow">
+            <svg class="h-8 w-8" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
+            </svg>
+        </a>
+    </div>
+
+    <!-- Chat Widget -->
+    <div class="chat-widget">
+        <button onclick="toggleChat()" class="bg-gradient-to-r from-blue-900 to-blue-700 text-white p-4 rounded-full shadow-lg pulse-glow">
+            <img src="resources/karinita-avatar.png" alt="Karinita" class="h-8 w-8 rounded-full">
+        </button>
+    </div>
+
+    <!-- Chat Window -->
+    <div id="chatWindow" class="chat-window">
+        <div class="chat-header">
+            <div class="flex items-center">
+                <img src="resources/karinita-avatar.png" alt="Karinita" class="h-10 w-10 rounded-full mr-3">
+                <div>
+                    <div class="font-semibold">Karinita</div>
+                    <div class="text-sm text-blue-200">Asistente Virtual</div>
+                </div>
+                <button onclick="toggleChat()" class="ml-auto text-white hover:text-gray-300">
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+        
+        <div class="chat-body" id="chatBody">
+            <div class="message bot">
+                <div>¡Hola! Soy Karinita, tu asistente virtual de Transcapital Grupo. ¿En qué puedo ayudarte hoy?</div>
+            </div>
+        </div>
+        
+        <div class="chat-footer">
+            <div class="typing" id="typingIndicator">Karinita está escribiendo...</div>
+            <div class="flex gap-2">
+                <input type="text" id="chatInput" placeholder="Escribe tu mensaje..." class="flex-1 px-4 py-2 border border-gray-300 rounded-full focus:ring-2 focus:ring-blue-500 focus:border-transparent" onkeypress="handleChatKeyPress(event)">
+                <button onclick="sendMessage()" class="bg-blue-900 text-white px-6 py-2 rounded-full hover:bg-blue-800 transition-colors">
+                    Enviar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="main.js"></script>
+    <script src="calculator.js"></script>
+    <script src="chatbot.js"></script>
+    <script src="testimonials.js"></script>
+</body>
+</html>

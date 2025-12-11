@@ -1,0 +1,90 @@
+[
+  {
+    "intents": ["saludo", "hola", "buenos días", "buenas tardes"],
+    "responses": [
+      "¡Hola! Soy Karinita, tu asistente virtual de Transcapital Grupo. ¿En qué puedo ayudarte hoy?",
+      "¡Bienvenido a Transcapital! Soy Karinita, ¿qué información necesitas sobre nuestros servicios?",
+      "¡Hola! Qué gusto saludarte. Soy Karinita, tu asistente virtual. ¿Cómo puedo asistirte?"
+    ]
+  },
+  {
+    "intents": ["préstamo", "préstamo vehicular", "financiamiento"],
+    "responses": [
+      "Ofrecemos préstamos con tu vehículo como garantía con aprobación inmediata. ¿Te gustaría saber los requisitos o usar nuestra calculadora?",
+      "Nuestros préstamos vehiculares tienen tasas competitivas y aprobación en 24 horas. ¿Cuánto necesitas financiar?",
+      "Con tu vehículo puedes obtener financiamiento rápido. Llámanos al 809-384-9798 para una evaluación personalizada."
+    ]
+  },
+  {
+    "intents": ["inversiones", "gestión de activos", "invertir"],
+    "responses": [
+      "Contamos con servicios de gestión de activos e inversiones con asesoría personalizada. ¿Cuál es tu perfil de riesgo?",
+      "Te ayudamos a crecer tu capital con estrategias de inversión personalizadas. Agenda una consulta gratuita al 809-476-7589.",
+      "Nuestro equipo de expertos en inversiones puede ayudarte a alcanzar tus metas financieras. ¿Quieres más información?"
+    ]
+  },
+  {
+    "intents": ["tasa de interés", "intereses", "costos"],
+    "responses": [
+      "Nuestras tasas de interés son muy competitivas y varían según el tipo de préstamo. Para una cotización exacta, llámanos al 809-384-9798.",
+      "Las tasas dependen del monto, plazo y tu perfil financiero. Te invito a usar nuestra calculadora en la página principal.",
+      "Ofrecemos las mejores tasas del mercado. Contáctanos para una evaluación personalizada sin compromiso."
+    ]
+  },
+  {
+    "intents": ["requisitos", "documentos", "necesito"],
+    "responses": [
+      "Para préstamos vehiculares necesitas: vehículo en buen estado, documentación completa y referencias personales. ¿Quieres más detalles?",
+      "Los requisitos varían según el servicio. Para préstamos personales necesitas ingresos verificables e identificación válida.",
+      "Te puedo enviar la lista completa de requisitos por WhatsApp al +1 (809) 769-3061. ¿Te gustaría?"
+    ]
+  },
+  {
+    "intents": ["ubicación", "dónde están", "dirección"],
+    "responses": [
+      "Estamos ubicados en Plaza Michelle I, Calle masonería No. 05 esq. Club rotario, ensanche ozama. ¿Necesitas indicaciones?",
+      "Nuestra oficina está en el Distrito Nacional, Bella vista, Santo Domingo. Ven a visitarnos de lunes a viernes.",
+      "Puedes encontrarnos en Plaza Michelle I. ¿Quieres que te envíe la ubicación por WhatsApp?"
+    ]
+  },
+  {
+    "intents": ["horarios", "cuándo atienden", "hora"],
+    "responses": [
+      "Atendemos de lunes a viernes de 8:00 AM a 6:00 PM y sábados de 9:00 AM a 1:00 PM. ¿En qué horario prefieres visitarnos?",
+      "Nuestro horario de atención es de lunes a viernes completo y medio día los sábados. ¿Necesitas una cita?",
+      "Estamos abiertos de lunes a sábado. ¿Prefieres atención personalizada? Llámanos para agendar."
+    ]
+  },
+  {
+    "intents": ["contacto", "teléfono", "llamar"],
+    "responses": [
+      "Puedes contactarnos al 809-384-9798 o 809-476-7589. También por WhatsApp al +1 (809) 769-3061.",
+      "Nuestros números son 809-384-9798 y 809-476-7589. ¿Prefieres que te llamemos nosotros?",
+      "Llámanos al 809-384-9798 o envíanos un WhatsApp al +1 (809) 769-3061 para atención inmediata."
+    ]
+  },
+  {
+    "intents": ["whatsapp", "ws", "mensaje"],
+    "responses": [
+      "¡Perfecto! Escríbenos por WhatsApp al +1 (809) 769-3061 y te atenderemos inmediatamente.",
+      "Nuestro WhatsApp es +1 (809) 769-3061. Envíanos un mensaje y te responderemos en segundos.",
+      "Contáctanos por WhatsApp al +1 (809) 769-3061. Estamos disponibles para resolver todas tus dudas."
+    ]
+  },
+  {
+    "intents": ["despedida", "adiós", "gracias", "hasta luego"],
+    "responses": [
+      "¡Gracias por contactarnos! Recuerda que estamos aquí para ayudarte con todas tus necesidades financieras. ¡Hasta pronto!",
+      "Fue un placer asistirte. No dudes en volver cuando necesites más información sobre nuestros servicios.",
+      "¡Hasta luego! Que tengas un excelente día. Transcapital Grupo está siempre a tu servicio."
+    ]
+  },
+  {
+    "intents": ["default"],
+    "responses": [
+      "Gracias por tu mensaje. Para mejor atención, te recomiendo llamarnos al 809-384-9798 o escribirnos por WhatsApp al +1 (809) 769-3061.",
+      "No estoy segura de entender tu pregunta. ¿Podrías ser más específico o prefieres que te llame un asesor?",
+      "Estoy aquí para ayudarte con información sobre préstamos, inversiones y gestión de activos. ¿Sobre qué tema necesitas más detalles?"
+    ]
+  }
+]

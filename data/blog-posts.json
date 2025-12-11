@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "title": "Cómo Obtener un Préstamo Vehicular en 24 Horas",
+    "category": "Préstamos",
+    "author": "Equipo Transcapital",
+    "date": "2024-12-01",
+    "readTime": "5 min",
+    "summary": "Guía completa para obtener financiamiento con tu vehículo de forma rápida y segura.",
+    "content": "En Transcapital Grupo entendemos que el tiempo es crucial cuando necesitas financiamiento. Por eso, hemos optimizado nuestro proceso de préstamos vehiculares para ofrecer aprobación en menos de 24 horas. El proceso comienza con una evaluación rápida de tu vehículo, seguida de la verificación de documentos. Nuestros asesores te guiarán en cada paso, asegurando que entiendas completamente los términos y condiciones. Las tasas de interés competitivas y los plazos flexibles hacen que esta opción sea ideal para quienes necesitan liquidez inmediata sin perder el uso de su vehículo.",
+    "tags": ["préstamos", "vehículos", "financiamiento", "aprobación rápida"],
+    "comments": [
+      {
+        "author": "Pedro S.",
+        "date": "2024-12-02",
+        "text": "Muy útil la información, gracias por compartir estos consejos."
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "title": "5 Estrategias para Crecer tus Inversiones en 2025",
+    "category": "Inversiones",
+    "author": "Equipo Transcapital",
+    "date": "2024-11-28",
+    "readTime": "8 min",
+    "summary": "Descubre las mejores estrategias de inversión para el próximo año.",
+    "content": "El 2025 se presenta como un año lleno de oportunidades para los inversores. En Transcapital Grupo hemos identificado 5 estrategias clave que te ayudarán a maximizar tus retornos. Primero, la diversificación continúa siendo fundamental - no pongas todos los huevos en una sola canasta. Segundo, considera inversiones en mercados emergentes que ofrecen mayor potencial de crecimiento. Tercero, el análisis de riesgo debe ser tu prioridad antes de cualquier decisión. Cuarto, mantén un equilibrio entre inversiones de corto y largo plazo. Quinto, trabaja con asesores profesionales que puedan guiar tus decisiones basándose en análisis de mercado sólidos.",
+    "tags": ["inversiones", "estrategias", "2025", "crecimiento"],
+    "comments": [
+      {
+        "author": "Laura M.",
+        "date": "2024-11-29",
+        "text": "Excelentes consejos, voy a aplicarlos en mi portafolio."
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Historia de Éxito: De Deudas a Libertad Financiera",
+    "category": "Historias de Clientes",
+    "author": "Carlos R.",
+    "date": "2024-11-20",
+    "readTime": "6 min",
+    "summary": "La inspiradora historia de cómo Carlos transformó su situación financiera.",
+    "content": "Hace dos años, me encontraba en una situación financiera difícil con múltiples deudas y sin rumbo claro. Decidí buscar ayuda profesional y contacté a Transcapital Grupo. Desde el primer momento, el equipo me escuchó con atención y diseñó un plan personalizado para mi situación. Comenzaron consolidando mis deudas con un préstamo que me permitió pagar todo en una sola cuota mensual con mejor tasa de interés. Luego, me ayudaron a crear un plan de ahorro y posteriormente a invertir sabiamente. Hoy, no solo estoy libre de deudas, sino que tengo un portafolio de inversiones que me genera ingresos pasivos. Este proceso cambió mi vida y mi relación con el dinero.",
+    "tags": ["historia de éxito", "libertad financiera", "deudas", "transformación"],
+    "comments": [
+      {
+        "author": "Marta G.",
+        "date": "2024-11-21",
+        "text": "¡Inspirador! Da esperanza a quienes estamos en situaciones similares."
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Entendiendo las Tasas de Interés: Guía Completa",
+    "category": "Educación Financiera",
+    "author": "Equipo Transcapital",
+    "date": "2024-11-15",
+    "readTime": "7 min",
+    "summary": "Todo lo que necesitas saber sobre las tasas de interés y cómo afectan tus finanzas.",
+    "content": "Las tasas de interés son uno de los conceptos más importantes en el mundo financiero, pero también uno de los más incomprendidos. En esta guía completa, desglosamos todo lo que necesitas saber. Comenzamos explicando la diferencia entre tasa nominal y tasa efectiva, y cómo esto afecta el costo real de tus préstamos. También cubrimos cómo las tasas de interés afectan tanto préstamos como inversiones, y por qué es crucial entender el contexto económico actual. Incluimos ejemplos prácticos de cómo calcular el costo total de un préstamo y cómo comparar diferentes ofertas. Finalmente, ofrecemos consejos sobre cuándo es el mejor momento para tomar un préstamo basado en las condiciones del mercado.",
+    "tags": ["tasas de interés", "educación financiera", "préstamos", "inversiones"],
+    "comments": [
+      {
+        "author": "Roberto H.",
+        "date": "2024-11-16",
+        "text": "Muy esclarecedor, finalmente entiendo cómo funcionan las tasas."
+      }
+    ]
+  }
+]

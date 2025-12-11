@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto - Transcapital Grupo</title>
+    <meta name="description" content="Contáctanos en Transcapital Grupo. Estamos ubicados en Plaza Michelle I, Santo Domingo. Llámanos al 809-384-9798 o envíanos un WhatsApp.">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Librerías -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <style>
+        :root {
+            --primary: #1a365d;
+            --secondary: #2d5a87;
+            --accent: #d4af37;
+            --light: #f7fafc;
+            --dark: #2d3748;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+        }
+        
+        .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: #d4af37;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #d4af37;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .contact-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .footer {
+            background: linear-gradient(135deg, #1a365d 0%, #2d5a87 100%);
+            color: white;
+        }
+        
+        .whatsapp-widget {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        .whatsapp-widget:hover {
+            transform: scale(1.1);
+        }
+        
+        .chat-widget {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        .chat-widget:hover {
+            transform: scale(1.1);
+        }
+        
+        .chat-window {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 350px;
+            height: 500px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            z-index: 999;
+            display: none;
+            overflow: hidden;
+        }
+        
+        .pulse-glow {
+            animation: pulse-glow 2s infinite;
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(212, 175, 55, 0.3); }
+            50% { box-shadow: 0 0 30px rgba(212, 175, 55, 0.6); }
+        }
+        
+        #map {
+            height: 400px;
+            border-radius: 20px;
+        }
+        
+        .contact-info-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+        
+        .contact-info-item .icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #1a365d 0%, #2d5a87 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #374151;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #d4af37;
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+        }
+        
+        .business-hours {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        .business-hours h4 {
+            color: #92400e;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .business-hours .day {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            color: #92400e;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navegación -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <img src="resources/logo.png" alt="Transcapital Grupo" class="h-10 w-auto">
+                    <span class="ml-3 text-xl font-display font-semibold text-gray-900">Transcapital Grupo</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="nav-link text-gray-700 hover:text-yellow-600 font-medium">Inicio</a>
+                    <a href="index.html#servicios" class="nav-link text-gray-700 hover:text-yellow-600 font-medium">Servicios</a>
+                    <a href="index.html#testimonios" class="nav-link text-gray-700 hover:text-yellow-600 font-medium">Testimonios</a>
+                    <a href="historias.html" class="nav-link text-gray-700 hover:text-yellow-600 font-medium">Historias</a>
+                    <a href="contacto.html" class="nav-link text-yellow-600 font-medium">Contacto</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="pt-24 pb-16 bg-gradient-to-r from-blue-900 to-blue-700 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h1 class="text-4xl lg:text-6xl font-display font-bold mb-6">
+                    Contáctanos
+                </h1>
+                <p class="text-xl text-blue-100 max-w-3xl mx-auto">
+                    Estamos aquí para ayudarte a alcanzar tus metas financieras. 
+                    Contáctanos por cualquier medio y recibe asesoría personalizada.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Information -->
+    <section class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-3 gap-8 mb-16">
+                <!-- Contact Info -->
+                <div class="contact-card reveal">
+                    <h3 class="text-2xl font-display font-bold text-gray-900 mb-6">Información de Contacto</h3>
+                    
+                    <div class="contact-info-item">
+                        <div class="icon">📍</div>
+                        <div>
+                            <h4 class="font-semibold text-gray-900 mb-1">Dirección</h4>
+                            <p class="text-gray-600">
+                                Plaza Michelle I<br>
+                                Calle masonería No. 05 esq. Club rotario<br>
+                                Ensanche Ozama, Distrito Nacional<br>
+                                Santo Domingo, República Dominicana
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-info-item">
+                        <div class="icon">📞</div>
+                        <div>
+                            <h4 class="font-semibold text-gray-900 mb-1">Teléfonos</h4>
+                            <p class="text-gray-600">
+                                <a href="tel:8093849798" class="hover:text-blue-900 transition-colors">809-384-9798</a><br>
+                                <a href="tel:8094767589" class="hover:text-blue-900 transition-colors">809-476-7589</a>
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-info-item">
+                        <div class="icon">✉️</div>
+                        <div>
+                            <h4 class="font-semibold text-gray-900 mb-1">Correo Electrónico</h4>
+                            <p class="text-gray-600">
+                                <a href="mailto:info@transcapitalgrupo.com" class="hover:text-blue-900 transition-colors">info@transcapitalgrupo.com</a>
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-info-item">
+                        <div class="icon">💬</div>
+                        <div>
+                            <h4 class="font-semibold text-gray-900 mb-1">WhatsApp</h4>
+                            <p class="text-gray-600">
+                                <a href="https://api.whatsapp.com/send?phone=18097693061" target="_blank" class="hover:text-blue-900 transition-colors">+1 (809) 769-3061</a>
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="business-hours">
+                        <h4>Horario de Atención</h4>
+                        <div class="day">
+                            <span>Lunes - Viernes</span>
+                            <span>8:00 AM - 6:00 PM</span>
+                        </div>
+                        <div class="day">
+                            <span>Sábados</span>
+                            <span>9:00 AM - 1:00 PM</span>
+                        </div>
+                        <div class="day">
+                            <span>Domingos</span>
+                            <span>Cerrado</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contact Form -->
+                <div class="lg:col-span-2 contact-card reveal">
+                    <h3 class="text-2xl font-display font-bold text-gray-900 mb-6">Envíanos un Mensaje</h3>
+                    
+                    <form onsubmit="submitContactForm(event)" class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="form-group">
+                                <label for="firstName">Nombre *</label>
+                                <input type="text" id="firstName" name="firstName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">Apellido *</label>
+                                <input type="text" id="lastName" name="lastName" required>
+                            </div>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="form-group">
+                                <label for="email">Correo Electrónico *</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Teléfono</label>
+                                <input type="tel" id="phone" name="phone">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="service">Servicio de Interés</label>
+                            <select id="service" name="service">
+                                <option value="">Selecciona un servicio</option>
+                                <option value="prestamo-vehicular">Préstamo Vehicular</option>
+                                <option value="gestion-activos">Gestión de Activos</option>
+                                <option value="inversiones">Inversiones</option>
+                                <option value="prestamo-personal">Préstamo Personal</option>
+                                <option value="otros">Otros</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Mensaje *</label>
+                            <textarea id="message" name="message" rows="5" required placeholder="Cuéntanos cómo podemos ayudarte..."></textarea>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <input type="checkbox" id="privacy" name="privacy" required class="mr-3">
+                            <label for="privacy" class="text-sm text-gray-600">
+                                Acepto la política de privacidad y los términos de servicio *
+                            </label>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-gradient-to-r from-blue-900 to-blue-700 text-white font-semibold py-4 rounded-xl hover:from-blue-800 hover:to-blue-600 transition-all duration-300 transform hover:scale-105">
+                            Enviar Mensaje
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 reveal">
+                <h2 class="text-3xl lg:text-4xl font-display font-bold text-gray-900 mb-6">
+                    Ubicación
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Visítanos en nuestro centro de atención en Plaza Michelle I, 
+                    en el corazón de Santo Domingo.
+                </p>
+            </div>
+            
+            <div class="reveal">
+                <div id="map"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Actions -->
+    <section class="py-16 bg-gradient-to-r from-blue-900 to-blue-700 text-white">
+        <div class="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-display font-bold mb-6">
+                ¿Necesitas Ayuda Inmediata?
+            </h2>
+            <p class="text-xl mb-8 text-blue-100">
+                Contáctanos ahora mismo y recibe asesoría personalizada en minutos.
+            </p>
+            <div class="grid sm:grid-cols-3 gap-6">
+                <a href="tel:8093849798" class="bg-yellow-500 hover:bg-yellow-600 text-gray-900 font-semibold py-4 px-6 rounded-full transition-all duration-300 transform hover:scale-105">
+                    📞 Llamar Ahora
+                </a>
+                <a href="https://api.whatsapp.com/send?phone=18097693061" target="_blank" class="border-2 border-white text-white hover:bg-white hover:text-blue-900 font-semibold py-4 px-6 rounded-full transition-all duration-300 transform hover:scale-105">
+                    💬 WhatsApp
+                </a>
+                <button onclick="toggleChat()" class="bg-green-600 hover:bg-green-700 text-white font-semibold py-4 px-6 rounded-full transition-all duration-300 transform hover:scale-105">
+                    🤖 Asistente Virtual
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="col-span-2">
+                    <div class="flex items-center mb-6">
+                        <img src="resources/logo.png" alt="Transcapital Grupo" class="h-10 w-auto">
+                        <span class="ml-3 text-xl font-display font-semibold">Transcapital Grupo</span>
+                    </div>
+                    <p class="text-blue-100 mb-6">
+                        Líderes en servicios financieros con más de 15 años de experiencia. 
+                        Comprometidos con tu crecimiento económico y bienestar financiero.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="https://web.facebook.com/transcapitalrd/reels/?locale=es_LA" target="_blank" class="text-blue-200 hover:text-yellow-400 transition-colors">
+                            <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                            </svg>
+                        </a>
+                        <a href="https://www.instagram.com/transcapitalrd/?hl=es" target="_blank" class="text-blue-200 hover:text-yellow-400 transition-colors">
+                            <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 6.62 5.367 11.987 11.988 11.987c6.62 0 11.987-5.367 11.987-11.987C24.014 5.367 18.637.001 12.017.001zM8.449 16.988c-1.297 0-2.448-.49-3.323-1.297C4.198 14.895 3.708 13.744 3.708 12.447s.49-2.448 1.418-3.323c.875-.875 2.026-1.297 3.323-1.297s2.448.422 3.323 1.297c.928.875 1.418 2.026 1.418 3.323s-.49 2.448-1.418 3.244c-.875.807-2.026 1.297-3.323 1.297zm7.83-1.297c-.875.807-2.026 1.297-3.323 1.297s-2.448-.49-3.323-1.297c-.928-.875-1.418-2.026-1.418-3.323s.49-2.448 1.418-3.323c.875-.875 2.026-1.297 3.323-1.297s2.448.422 3.323 1.297c.928.875 1.418 2.026 1.418 3.323s-.49 2.448-1.418 3.244z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-6">Servicios</h3>
+                    <ul class="space-y-3 text-blue-100">
+                        <li><a href="index.html#servicios" class="hover:text-yellow-400 transition-colors">Préstamos Vehiculares</a></li>
+                        <li><a href="index.html#servicios" class="hover:text-yellow-400 transition-colors">Gestión de Activos</a></li>
+                        <li><a href="index.html#servicios" class="hover:text-yellow-400 transition-colors">Inversiones</a></li>
+                        <li><a href="index.html#servicios" class="hover:text-yellow-400 transition-colors">Préstamos Personales</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-6">Contacto</h3>
+                    <ul class="space-y-3 text-blue-100">
+                        <li class="flex items-center">
+                            <span class="mr-2">📍</span>
+                            <div>
+                                <div>Plaza Michelle I</div>
+                                <div>Calle masonería No. 05</div>
+                                <div>Ensanche Ozama, Santo Domingo</div>
+                            </div>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="mr-2">📞</span>
+                            <div>
+                                <div>809-384-9798</div>
+                                <div>809-476-7589</div>
+                            </div>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="mr-2">✉️</span>
+                            <div>info@transcapitalgrupo.com</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-blue-800 mt-12 pt-8 text-center text-blue-200">
+                <p>&copy; 2024 Transcapital Grupo. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Widget -->
+    <div class="whatsapp-widget">
+        <a href="https://api.whatsapp.com/send?phone=18097693061" target="_blank" class="bg-green-500 hover:bg-green-600 text-white p-4 rounded-full shadow-lg pulse-glow">
+            <svg class="h-8 w-8" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
+            </svg>
+        </a>
+    </div>
+
+    <!-- Chat Widget -->
+    <div class="chat-widget">
+        <button onclick="toggleChat()" class="bg-gradient-to-r from-blue-900 to-blue-700 text-white p-4 rounded-full shadow-lg pulse-glow">
+            <img src="resources/karinita-avatar.png" alt="Karinita" class="h-8 w-8 rounded-full">
+        </button>
+    </div>
+
+    <!-- Chat Window -->
+    <div id="chatWindow" class="chat-window">
+        <div class="p-4 bg-gradient-to-r from-blue-900 to-blue-700 text-white flex items-center justify-between">
+            <div class="flex items-center">
+                <img src="resources/karinita-avatar.png" alt="Karinita" class="h-10 w-10 rounded-full mr-3">
+                <div>
+                    <div class="font-semibold">Karinita</div>
+                    <div class="text-sm text-blue-200">Asistente Virtual</div>
+                </div>
+            </div>
+            <button onclick="toggleChat()" class="text-white hover:text-gray-300">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+        
+        <div class="p-4 h-80 overflow-y-auto" id="chatBody">
+            <div class="bg-gray-100 p-3 rounded-lg mb-4 max-w-xs">
+                <div class="text-sm">¡Hola! Soy Karinita, tu asistente virtual de Transcapital Grupo. ¿En qué puedo ayudarte hoy?</div>
+            </div>
+        </div>
+        
+        <div class="p-4 border-t border-gray-200">
+            <div class="flex gap-2">
+                <input type="text" id="chatInput" placeholder="Escribe tu mensaje..." class="flex-1 px-4 py-2 border border-gray-300 rounded-full focus:ring-2 focus:ring-blue-500 focus:border-transparent" onkeypress="handleChatKeyPress(event)">
+                <button onclick="sendMessage()" class="bg-blue-900 text-white px-6 py-2 rounded-full hover:bg-blue-800 transition-colors">
+                    Enviar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="main.js"></script>
+    <script src="chatbot.js"></script>
+    <script>
+        let map;
+
+        // Initialize map
+        function initializeMap() {
+            // Coordinates for Plaza Michelle I, Santo Domingo
+            const lat = 18.4861;
+            const lng = -69.9311;
+            
+            map = L.map('map').setView([lat, lng], 16);
+            
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '© OpenStreetMap contributors'
+            }).addTo(map);
+            
+            // Custom marker
+            const marker = L.marker([lat, lng]).addTo(map);
+            marker.bindPopup(`
+                <div class="text-center">
+                    <h3 class="font-bold text-blue-900 mb-2">Transcapital Grupo</h3>
+                    <p class="text-sm text-gray-600 mb-2">
+                        Plaza Michelle I<br>
+                        Calle masonería No. 05
+                    </p>
+                    <p class="text-sm font-semibold text-blue-900">
+                        📞 809-384-9798
+                    </p>
+                </div>
+            `);
+            
+            // Add circle to show area
+            L.circle([lat, lng], {
+                color: '#d4af37',
+                fillColor: '#d4af37',
+                fillOpacity: 0.2,
+                radius: 200
+            }).addTo(map);
+        }
+
+        // Submit contact form
+        function submitContactForm(event) {
+            event.preventDefault();
+            
+            const formData = new FormData(event.target);
+            const data = Object.fromEntries(formData);
+            
+            // Validate form
+            if (!data.firstName || !data.lastName || !data.email || !data.message || !data.privacy) {
+                showNotification('Por favor completa todos los campos obligatorios', 'error');
+                return;
+            }
+            
+            // Simulate form submission
+            showNotification('Mensaje enviado exitosamente. Te contactaremos pronto.', 'success');
+            event.target.reset();
+            
+            // Track form submission (placeholder)
+            console.log('Form submitted:', data);
+        }
+
+        // Show notification
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-20 right-4 z-50 p-4 rounded-lg shadow-lg max-w-sm ${
+                type === 'success' ? 'bg-green-500 text-white' : 
+                type === 'error' ? 'bg-red-500 text-white' : 
+                'bg-blue-500 text-white'
+            }`;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            // Animate in
+            anime({
+                targets: notification,
+                translateX: [300, 0],
+                opacity: [0, 1],
+                duration: 300,
+                easing: 'easeOutQuad'
+            });
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                anime({
+                    targets: notification,
+                    translateX: [0, 300],
+                    opacity: [1, 0],
+                    duration: 300,
+                    easing: 'easeInQuad',
+                    complete: () => {
+                        document.body.removeChild(notification);
+                    }
+                });
+            }, 3000);
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize map
+            setTimeout(initializeMap, 500);
+            
+            // Initialize scroll reveal
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.reveal').forEach(el => {
+                observer.observe(el);
+            });
+            
+            // Add floating animation to contact cards
+            const contactCards = document.querySelectorAll('.contact-card');
+            contactCards.forEach((card, index) => {
+                anime({
+                    targets: card,
+                    translateY: [-5, 5],
+                    duration: 3000 + (index * 200),
+                    direction: 'alternate',
+                    loop: true,
+                    easing: 'easeInOutSine'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

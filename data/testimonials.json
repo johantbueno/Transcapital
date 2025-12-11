@@ -1,0 +1,47 @@
+[
+  {
+    "id": 1,
+    "name": "Carlos Rodríguez",
+    "service": "Préstamo Vehicular",
+    "rating": 5,
+    "comment": "Excelente servicio, aprobación inmediata y las tasas de interés son muy competitivas. El proceso fue rápido y sin complicaciones.",
+    "image": "resources/testimonial-1.jpg",
+    "date": "2024-11-15"
+  },
+  {
+    "id": 2,
+    "name": "María González",
+    "service": "Gestión de Activos",
+    "rating": 5,
+    "comment": "Transcapital me ayudó a organizar mis finanzas y crecer mis inversiones. El equipo es muy profesional y siempre disponible.",
+    "image": "resources/testimonial-2.jpg",
+    "date": "2024-10-28"
+  },
+  {
+    "id": 3,
+    "name": "José Martínez",
+    "service": "Préstamo Personal",
+    "rating": 4,
+    "comment": "Muy buena atención al cliente. Resolvieron todas mis dudas y me dieron las mejores opciones según mi situación.",
+    "image": "resources/testimonial-3.jpg",
+    "date": "2024-11-02"
+  },
+  {
+    "id": 4,
+    "name": "Ana López",
+    "service": "Inversiones",
+    "rating": 5,
+    "comment": "He obtenido excelentes retornos con las inversiones gestionadas por Transcapital. Totalmente recomendados.",
+    "image": "resources/testimonial-1.jpg",
+    "date": "2024-09-20"
+  },
+  {
+    "id": 5,
+    "name": "Luis Fernández",
+    "service": "Préstamo Vehicular",
+    "rating": 5,
+    "comment": "El proceso de financiamiento fue muy rápido. En menos de 24 horas ya tenía la aprobación. Excelente servicio!",
+    "image": "resources/testimonial-2.jpg",
+    "date": "2024-11-10"
+  }
+]

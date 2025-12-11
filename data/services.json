@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "title": "Préstamos con Vehículo",
+    "description": "Financiamiento con tu vehículo como garantía, aprobación inmediata y tasas competitivas.",
+    "image": "resources/service-1.jpg",
+    "features": [
+      "Aprobación inmediata",
+      "Tasas de interés bajas",
+      "Plazos flexibles",
+      "Sin complicaciones"
+    ],
+    "requirements": [
+      "Vehículo en buen estado",
+      "Documentación completa",
+      "Referencias personales"
+    ],
+    "contact": "809-384-9798"
+  },
+  {
+    "id": 2,
+    "title": "Gestión de Activos",
+    "description": "Administración profesional de tu portafolio de inversiones para maximizar retornos.",
+    "image": "resources/service-2.jpg",
+    "features": [
+      "Análisis de riesgo",
+      "Diversificación de portafolio",
+      "Seguimiento personalizado",
+      "Reportes mensuales"
+    ],
+    "requirements": [
+      "Evaluación financiera inicial",
+      "Definición de objetivos",
+      "Perfil de riesgo"
+    ],
+    "contact": "809-476-7589"
+  },
+  {
+    "id": 3,
+    "title": "Inversiones",
+    "description": "Oportunidades de inversión con asesoría experta y seguimiento constante.",
+    "image": "resources/service-3.jpg",
+    "features": [
+      "Asesoría personalizada",
+      "Múltiples opciones de inversión",
+      "Monitoreo constante",
+      "Retornos competitivos"
+    ],
+    "requirements": [
+      "Capital inicial",
+      "Definición de metas",
+      "Compromiso de inversión"
+    ],
+    "contact": "809-476-7589"
+  },
+  {
+    "id": 4,
+    "title": "Préstamos Personales",
+    "description": "Financiamiento personal rápido y seguro para tus necesidades inmediatas.",
+    "image": "resources/service-1.jpg",
+    "features": [
+      "Proceso ágil",
+      "Sin garantía",
+      "Pagos flexibles",
+      "Confidencialidad"
+    ],
+    "requirements": [
+      "Ingresos verificables",
+      "Identificación válida",
+      "Referencias"
+    ],
+    "contact": "809-384-9798"
+  }
+]
